@@ -1,0 +1,18 @@
+<!-- Container for the two side-by-side horizontal bar charts -->
+<div id="chart-container" style="display:flex; width:100%; min-height:400px;">
+  <div id="left-chart" style="flex:1; min-height:400px;"></div>
+</div>
+
+<!-- Highcharts -->
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+
+<!-- Your script -->
+<script src="bar_chart.js"></script>
+<script>
+  const cacheBust = new Date().getTime();
+  fetch("fy26_female_clients.csv?cacheBust=" + cacheBust)
+    .then((r) => r.text())
+    .then((csv) => initChart(csv, "left-chart"))
+    .catch((err) => console.error("Failed to load CSV:", err));
+</script>
