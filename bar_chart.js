@@ -68,7 +68,7 @@ function initChart(csvText, leftContainerId = "left-chart") {
   const labels = data.map((row) => row['pct']);
   Highcharts.chart(leftContainerId, {
     chart: {
-      type: "column",
+      type: "line",
       height: 500,
     },
     title: {
@@ -77,19 +77,20 @@ function initChart(csvText, leftContainerId = "left-chart") {
     xAxis: {
       categories: categories,
       title: {
-        text: "Quarter",
+        text: "Date",
       },
       labels: {
-        // formatter() {
-        //   return categories[this.value] || this.value;
-        // },
-        step: 1,
+        formatter() {
+          const label = String(this.value);
+          return label.includes('Q1') ? label.replace('-Q1','') : null;
+        },
+        // step: 1,
       },
     },
     yAxis: {
       type: "linear",
       title: {
-        text: null,
+        text: 'Percent (%)',
       },
       labels: {
         style: {
